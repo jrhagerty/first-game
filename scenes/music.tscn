@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2p5iwthtitxx"]
 
-[ext_resource type="AudioStream" uid="uid://d03e62n5q7gdl" path="res://assets/sounds/winter storm.mp3" id="1_05ggv"]
+[ext_resource type="AudioStream" uid="uid://bce47l3bruvxc" path="res://assets/sounds/Track 12 (consolidated)_2.wav" id="1_05ggv"]
 
 [node name="Music" type="AudioStreamPlayer2D" unique_id=1465032428]
 stream = ExtResource("1_05ggv")

@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cb2t3lj5gvwjt"]
+[gd_scene format=4 uid="uid://dk8i7vwuuu12f"]
 
 [ext_resource type="Script" uid="uid://20rp4jtjat5r" path="res://scripts/game_manager.gd" id="1_1b6n0"]
 [ext_resource type="FontFile" uid="uid://jgv88f60q8tg" path="res://assets/fonts/PixelOperator8.ttf" id="2_llcge"]

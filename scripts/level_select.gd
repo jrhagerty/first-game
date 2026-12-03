@@ -14,7 +14,7 @@ func _on_level_1_button_pressed() -> void:
 	
 func _on_level_2_button_2_pressed() -> void:
 	click.play()
-	SceneTransition.change_scene("res://scenes/level_01.tscn")
+	SceneTransition.change_scene("res://scenes/game - Copy.tscn")
 	
 func _on_back_button_pressed() -> void:
 	click.play()

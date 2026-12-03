@@ -37,7 +37,7 @@ func _on_replay_button_mouse_entered() -> void:
 func _on_next_level_button_pressed() -> void:
 	get_tree().paused = false
 	GameManager.score = 0
-	SceneTransition.change_scene("res://scenes/level_01.tscn")
+	SceneTransition.change_scene("res://scenes/game - Copy.tscn")
 	
 func _on_level_select_pressed() -> void:
 	get_tree().paused = false
