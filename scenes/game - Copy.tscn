@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c8ymq12itd0xc" path="res://scenes/sword.tscn" id="9_vtaks"]
 [ext_resource type="Script" uid="uid://elpwwann6guy" path="res://scripts/win_ui.gd" id="10_kvpfn"]
 [ext_resource type="AudioStream" uid="uid://dqwja0rwrwwl5" path="res://assets/sounds/hover.mp3" id="11_dinhu"]
+[ext_resource type="AudioStream" uid="uid://b6myingm6dwxu" path="res://assets/new sounds/Track 13 (consolidated)_3.wav" id="12_drlgo"]
 [ext_resource type="AudioStream" uid="uid://bw8uohm51rwgg" path="res://assets/sounds/confirm.mp3" id="12_kvuet"]
 [ext_resource type="PackedScene" uid="uid://cwfkxatq8stl4" path="res://scenes/pause_menu.tscn" id="13_kvuet"]
 [ext_resource type="Texture2D" uid="uid://dg0d6t0glo0y3" path="res://assets/sprites/Background_for_Level_1.png" id="14_trtic"]
@@ -497,11 +498,11 @@ position = Vector2(967, -241)
 position = Vector2(1296, -225.99998)
 scale = Vector2(0.55, 0.55)
 
-[node name="WinUI" type="CanvasLayer" parent="." unique_id=304413406]
+[node name="WinUI" type="CanvasLayer" parent="." unique_id=122687994]
 process_mode = 3
 script = ExtResource("10_kvpfn")
 
-[node name="winPanel" type="ColorRect" parent="WinUI" unique_id=1133203735]
+[node name="winPanel" type="ColorRect" parent="WinUI" unique_id=882975128]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -510,17 +511,23 @@ grow_vertical = 2
 color = Color(0.4333996, 0.5906624, 0.4706415, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="WinUI/winPanel" unique_id=193222741]
+[node name="VBoxContainer" type="VBoxContainer" parent="WinUI/winPanel" unique_id=1680216238]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -291.0
+offset_top = -77.0
+offset_right = 291.0
+offset_bottom = 77.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Label" type="Label" parent="WinUI/winPanel/VBoxContainer" unique_id=227058542]
+[node name="Label" type="Label" parent="WinUI/winPanel/VBoxContainer" unique_id=664210391]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_u5sy4")
 theme_override_font_sizes/font_size = 48
@@ -528,7 +535,7 @@ text = "Level Complete!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CoinCountLabel" type="Label" parent="WinUI/winPanel/VBoxContainer" unique_id=1654868457]
+[node name="CoinCountLabel" type="Label" parent="WinUI/winPanel/VBoxContainer" unique_id=990021248]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_u5sy4")
 theme_override_font_sizes/font_size = 32
@@ -536,7 +543,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="NextLevelButton" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=1864036240]
+[node name="NextLevelButton" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=2091099551]
 process_mode = 3
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -544,7 +551,7 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_u5sy4")
 text = "NEXT LEVEL"
 
-[node name="ReplayButton" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=112417502]
+[node name="ReplayButton" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=1648195968]
 process_mode = 3
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -552,7 +559,7 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_u5sy4")
 text = "REPLAY"
 
-[node name="LevelSelect" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=975558498]
+[node name="LevelSelect" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=1028693461]
 process_mode = 3
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -560,13 +567,18 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_u5sy4")
 text = "LEVEL SELECT"
 
-[node name="MainMenuButton2" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=828887312]
+[node name="MainMenuButton2" type="Button" parent="WinUI/winPanel/VBoxContainer" unique_id=1473986806]
 process_mode = 3
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_u5sy4")
 text = "MAIN MENU"
+
+[node name="winnoise" type="AudioStreamPlayer" parent="WinUI" unique_id=1259770835]
+process_mode = 3
+stream = ExtResource("12_drlgo")
+bus = &"SFX"
 
 [node name="Hover" type="AudioStreamPlayer" parent="." unique_id=1510756272]
 stream = ExtResource("11_dinhu")

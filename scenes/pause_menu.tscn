@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cre1lwaer3jlj" path="res://scripts/pause_menu.gd" id="1_myx47"]
 [ext_resource type="FontFile" uid="uid://jgv88f60q8tg" path="res://assets/fonts/PixelOperator8.ttf" id="1_n87rw"]
+[ext_resource type="AudioStream" uid="uid://bw8uohm51rwgg" path="res://assets/sounds/confirm.mp3" id="3_kukqi"]
 
 [node name="pause menu" type="CanvasLayer" unique_id=1325619813]
 process_mode = 3
@@ -23,7 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.66975254, 0.94726783, 0.99999994, 0.54509807)
+color = Color(0.48280907, 0.9999998, 0.904824, 0.54509807)
 
 [node name="CenterContainer" type="CenterContainer" parent="panel" unique_id=1157551203]
 layout_mode = 1
@@ -130,13 +131,23 @@ value = 100.0
 layout_mode = 2
 text = "BACK"
 
+[node name="SFXPreview" type="AudioStreamPlayer2D" parent="." unique_id=513450376]
+process_mode = 3
+stream = ExtResource("3_kukqi")
+bus = &"SFX"
+
 [connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/resume_button" to="." method="_on_resume_button_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/resume_button" to="." method="_on_resume_button_pressed"]
+[connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/settings" to="." method="_on_settings_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/settings" to="." method="_on_settings_pressed"]
 [connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/restart_button" to="." method="_on_restart_button_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/restart_button" to="." method="_on_restart_button_pressed"]
 [connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/main_menu_button" to="." method="_on_main_menu_button_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/main_menu_button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="mouse_entered" from="SettingsPanel/CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_mouse_entered"]
 [connection signal="value_changed" from="SettingsPanel/CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="drag_ended" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_drag_ended"]
+[connection signal="mouse_entered" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_mouse_entered"]
 [connection signal="value_changed" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="mouse_entered" from="SettingsPanel/CenterContainer/VBoxContainer/BackButton" to="." method="_on_back_button_mouse_entered"]
 [connection signal="pressed" from="SettingsPanel/CenterContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

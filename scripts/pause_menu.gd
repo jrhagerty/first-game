@@ -22,6 +22,13 @@ func _input(event: InputEvent) -> void:
 			$panel.show()
 			get_tree().paused = true
 
+func _sync_sliders() -> void:
+	var music := AudioServer.get_bus_index("Music")
+	var sfx := AudioServer.get_bus_index("SFX")
+	
+	$SettingsPanel/CenterContainer/VBoxContainer/MusicSlider.set_value_no_signal(AudioServer.get_bus_volume_linear(music) * 100)
+	$SettingsPanel/CenterContainer/VBoxContainer/SFXSlider.set_value_no_signal(AudioServer.get_bus_volume_linear(sfx) * 100)
+
 func toggle_pause() -> void:
 	var paused = not get_tree().paused
 	get_tree().paused = paused
@@ -48,11 +55,15 @@ func _on_restart_button_mouse_entered() -> void:
 func _on_main_menu_button_mouse_entered() -> void:
 	hover.play()
 
+
 func _on_settings_pressed() -> void:
+	click.play()
+	_sync_sliders()
 	$panel.hide()
 	$SettingsPanel.show()
 	
 func _on_back_button_pressed() -> void:
+	click.play()
 	$SettingsPanel.hide()
 	$panel.show()
 	
@@ -63,3 +74,19 @@ func _on_music_slider_value_changed(value: float) -> void:
 func _on_sfx_slider_value_changed(value: float) -> void:
 	var bus = AudioServer.get_bus_index("SFX")
 	AudioServer.set_bus_volume_linear(bus, value / 100.0)
+
+func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed:
+		$SFXPreview.play()
+		
+func _on_settings_mouse_entered() -> void:
+	hover.play()
+	
+func _on_back_button_mouse_entered() -> void:
+	hover.play()
+
+func _on_music_slider_mouse_entered() -> void:
+	hover.play()
+	
+func _on_sfx_slider_mouse_entered() -> void:
+	hover.play()

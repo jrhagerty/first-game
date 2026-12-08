@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqa01xdajdmpt"]
 
-[ext_resource type="Texture2D" uid="uid://un1kmh0dbmi4" path="res://assets/sprites/platforms.png" id="1_ba0x2"]
+[ext_resource type="Texture2D" uid="uid://bl0k24ejhaful" path="res://assets/sprites/New_Platforms.png" id="1_ba0x2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pqj25"]
 size = Vector2(32, 9)
@@ -8,6 +8,7 @@ size = Vector2(32, 9)
 [node name="Platform" type="AnimatableBody2D" unique_id=83221993]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=557328911]
+scale = Vector2(1, 0.95999986)
 texture = ExtResource("1_ba0x2")
 region_enabled = true
 region_rect = Rect2(16.163803, 16.11905, 31.73341, 9.107517)

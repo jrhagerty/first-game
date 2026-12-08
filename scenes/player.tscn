@@ -80,7 +80,7 @@ bus = &"SFX"
 stream = SubResource("AudioStreamRandomizer_pqj25")
 bus = &"SFX"
 
-[node name="ReviveSound" type="AudioStreamPlayer2D" parent="." unique_id=570632389]
+[node name="ReviveSound" type="AudioStreamPlayer" parent="." unique_id=1884143330]
 stream = ExtResource("10_y4r1p")
 volume_db = -13.496
 bus = &"SFX"

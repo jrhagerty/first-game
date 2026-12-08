@@ -2,8 +2,9 @@
 
 [ext_resource type="AudioStream" uid="uid://bce47l3bruvxc" path="res://assets/sounds/Track 12 (consolidated)_2.wav" id="1_05ggv"]
 
-[node name="Music" type="AudioStreamPlayer2D" unique_id=1465032428]
+[node name="Music" type="AudioStreamPlayer" unique_id=1555014629]
 process_mode = 3
 stream = ExtResource("1_05ggv")
+volume_db = -13.982
 autoplay = true
 bus = &"Music"

@@ -1077,6 +1077,13 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_rtw2f")
 text = "Level Select"
 
+[node name="Settings" type="Button" parent="MenuContainer/MenuBottons" unique_id=1582880662]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_rtw2f")
+text = "Settings"
+
 [node name="VersionNotes" type="Button" parent="MenuContainer/MenuBottons" unique_id=1281390640]
 custom_minimum_size = Vector2(200, 45)
 layout_mode = 2
@@ -1322,10 +1329,71 @@ bus = &"SFX"
 stream = ExtResource("5_8ln24")
 bus = &"SFX"
 
+[node name="SettingsPanel" type="Control" parent="." unique_id=1856465003]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsPanel" unique_id=882251227]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/CenterContainer" unique_id=1779272390]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Audio Set" type="Label" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=326793767]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rtw2f")
+theme_override_font_sizes/font_size = 48
+text = "AUDIO SETTINGS"
+horizontal_alignment = 1
+
+[node name="Music Vol" type="Label" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=1600522656]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rtw2f")
+theme_override_font_sizes/font_size = 24
+text = "MUSIC VOLUME"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=1501158429]
+layout_mode = 2
+value = 100.0
+
+[node name="Music Vol2" type="Label" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=1818914689]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rtw2f")
+theme_override_font_sizes/font_size = 24
+text = "SOUND EFFECTS VOLUME"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=1570924612]
+layout_mode = 2
+value = 100.0
+
+[node name="BackButton" type="Button" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=2103227168]
+layout_mode = 2
+text = "BACK"
+
+[node name="SFXPreview" type="AudioStreamPlayer2D" parent="." unique_id=147771852]
+process_mode = 3
+stream = ExtResource("3_bqqt6")
+bus = &"SFX"
+
 [connection signal="mouse_entered" from="MenuContainer/MenuBottons/StartGame" to="." method="_on_start_game_mouse_entered"]
 [connection signal="pressed" from="MenuContainer/MenuBottons/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="mouse_entered" from="MenuContainer/MenuBottons/LevelSelect" to="." method="_on_level_select_mouse_entered"]
 [connection signal="pressed" from="MenuContainer/MenuBottons/LevelSelect" to="." method="_on_level_select_pressed"]
+[connection signal="mouse_entered" from="MenuContainer/MenuBottons/Settings" to="." method="_on_settings_mouse_entered"]
+[connection signal="pressed" from="MenuContainer/MenuBottons/Settings" to="." method="_on_settings_pressed"]
 [connection signal="mouse_entered" from="MenuContainer/MenuBottons/VersionNotes" to="." method="_on_version_notes_mouse_entered"]
 [connection signal="pressed" from="MenuContainer/MenuBottons/VersionNotes" to="." method="_on_version_notes_pressed"]
 [connection signal="mouse_entered" from="MenuContainer/MenuBottons/Credits" to="." method="_on_credits_mouse_entered"]
@@ -1334,3 +1402,10 @@ bus = &"SFX"
 [connection signal="pressed" from="VersionNotes/VersionMargins/VersionNotesContent/BackCenter/VersionBackButton" to="." method="_on_version_back_button_pressed"]
 [connection signal="mouse_entered" from="CreditsPanel/CreditMargins/CreditsContent/BackCenter/CreditBackButton" to="." method="_on_credit_back_button_mouse_entered"]
 [connection signal="pressed" from="CreditsPanel/CreditMargins/CreditsContent/BackCenter/CreditBackButton" to="." method="_on_credit_back_button_pressed"]
+[connection signal="mouse_entered" from="SettingsPanel/CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_mouse_entered"]
+[connection signal="value_changed" from="SettingsPanel/CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="drag_ended" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_drag_ended"]
+[connection signal="mouse_entered" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_mouse_entered"]
+[connection signal="value_changed" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="mouse_entered" from="SettingsPanel/CenterContainer/VBoxContainer/BackButton" to="." method="_on_back_button_mouse_entered"]
+[connection signal="pressed" from="SettingsPanel/CenterContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
