@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://jgv88f60q8tg" path="res://assets/fonts/PixelOperator8.ttf" id="1_n87rw"]
 
 [node name="pause menu" type="CanvasLayer" unique_id=1325619813]
+process_mode = 3
 script = ExtResource("1_myx47")
 
 [node name="panel" type="Control" parent="." unique_id=830223955]
@@ -51,6 +52,14 @@ theme_override_fonts/font = ExtResource("1_n87rw")
 theme_override_font_sizes/font_size = 16
 text = "RESUME"
 
+[node name="settings" type="Button" parent="panel/CenterContainer/VBoxContainer" unique_id=605614883]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_n87rw")
+theme_override_font_sizes/font_size = 16
+text = "SETTINGS"
+
 [node name="restart_button" type="Button" parent="panel/CenterContainer/VBoxContainer" unique_id=315771969]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
@@ -67,9 +76,67 @@ theme_override_fonts/font = ExtResource("1_n87rw")
 theme_override_font_sizes/font_size = 16
 text = "MAIN MENU"
 
+[node name="SettingsPanel" type="Control" parent="." unique_id=40030595]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsPanel" unique_id=642908124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPanel/CenterContainer" unique_id=435684755]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Audio Set" type="Label" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=518377816]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n87rw")
+theme_override_font_sizes/font_size = 48
+text = "AUDIO SETTINGS"
+horizontal_alignment = 1
+
+[node name="Music Vol" type="Label" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=1297644990]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n87rw")
+theme_override_font_sizes/font_size = 24
+text = "MUSIC VOLUME"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=1718210839]
+layout_mode = 2
+value = 100.0
+
+[node name="Music Vol2" type="Label" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=144077789]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n87rw")
+theme_override_font_sizes/font_size = 24
+text = "SOUND EFFECTS VOLUME"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=2056823011]
+layout_mode = 2
+value = 100.0
+
+[node name="BackButton" type="Button" parent="SettingsPanel/CenterContainer/VBoxContainer" unique_id=910470775]
+layout_mode = 2
+text = "BACK"
+
 [connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/resume_button" to="." method="_on_resume_button_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/resume_button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="panel/CenterContainer/VBoxContainer/settings" to="." method="_on_settings_pressed"]
 [connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/restart_button" to="." method="_on_restart_button_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/restart_button" to="." method="_on_restart_button_pressed"]
 [connection signal="mouse_entered" from="panel/CenterContainer/VBoxContainer/main_menu_button" to="." method="_on_main_menu_button_mouse_entered"]
 [connection signal="pressed" from="panel/CenterContainer/VBoxContainer/main_menu_button" to="." method="_on_main_menu_button_pressed"]
+[connection signal="value_changed" from="SettingsPanel/CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="SettingsPanel/CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="SettingsPanel/CenterContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

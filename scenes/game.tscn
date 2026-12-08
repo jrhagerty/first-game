@@ -1,9 +1,13 @@
 [gd_scene format=4 uid="uid://c66f2tiagg1sr"]
 
+[ext_resource type="Texture2D" uid="uid://cfk50gfne0e1x" path="res://assets/sprites/parallax bckg/Sky Behind 4.png" id="1_264po"]
 [ext_resource type="Script" uid="uid://20rp4jtjat5r" path="res://scripts/game_manager.gd" id="1_gee14"]
 [ext_resource type="PackedScene" uid="uid://b3hjlgmu1lcvb" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://cwnpa6fnrknjh" path="res://assets/sprites/parallax bckg/Clouds 4.png" id="2_1kice"]
 [ext_resource type="Texture2D" uid="uid://cu0elnvs37076" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://b2a2ltx3fc8li" path="res://assets/sprites/parallax bckg/Mountains Behind 2.png" id="3_5newe"]
 [ext_resource type="PackedScene" uid="uid://dqa01xdajdmpt" path="res://scenes/platform.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cawk637y4qqdo" path="res://assets/sprites/parallax bckg/Mountains Behind 3.png" id="4_37s47"]
 [ext_resource type="PackedScene" uid="uid://4y0iag1d8ktc" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://btvetxn3a0nfn" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://60srmp8f1guv" path="res://scenes/slime.tscn" id="6_p57ef"]
@@ -13,7 +17,6 @@
 [ext_resource type="AudioStream" uid="uid://dqwja0rwrwwl5" path="res://assets/sounds/hover.mp3" id="11_dinhu"]
 [ext_resource type="AudioStream" uid="uid://bw8uohm51rwgg" path="res://assets/sounds/confirm.mp3" id="12_kvuet"]
 [ext_resource type="PackedScene" uid="uid://cwfkxatq8stl4" path="res://scenes/pause_menu.tscn" id="13_kvuet"]
-[ext_resource type="Texture2D" uid="uid://dg0d6t0glo0y3" path="res://assets/sprites/Background_for_Level_1.png" id="14_trtic"]
 [ext_resource type="Texture2D" uid="uid://dt4qcl681cy8u" path="res://assets/sprites/New_background_For_Level_1.png" id="15_ir15t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
@@ -307,8 +310,78 @@ _data = {
 
 [node name="Game" type="Node2D" unique_id=217537183]
 
+[node name="Sky Parallax2D" type="Parallax2D" parent="." unique_id=1546690458]
+z_index = -10
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky Parallax2D" unique_id=36526272]
+texture_filter = 1
+position = Vector2(-395, -250)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_264po")
+centered = false
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky Parallax2D" unique_id=1902053330]
+texture_filter = 1
+position = Vector2(-395, -128)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_264po")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky Parallax2D" unique_id=209339630]
+texture_filter = 1
+position = Vector2(758, -239)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_264po")
+centered = false
+
+[node name="Sky Parallax2D2" type="Parallax2D" parent="." unique_id=1155156439]
+z_index = -9
+scroll_scale = Vector2(0.15, 1)
+scroll_offset = Vector2(0, -4.725)
+repeat_size = Vector2(1110.58, 0)
+autoscroll = Vector2(-3, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky Parallax2D2" unique_id=1923500592]
+texture_filter = 1
+position = Vector2(-395, -395.275)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_1kice")
+centered = false
+
+[node name="Sky Parallax2D4" type="Parallax2D" parent="." unique_id=613386665]
+z_index = -8
+scroll_scale = Vector2(0.25, 1)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky Parallax2D4" unique_id=185913090]
+texture_filter = 1
+position = Vector2(-395, -253)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_37s47")
+centered = false
+
+[node name="Sky Parallax2D3" type="Parallax2D" parent="." unique_id=1388695574]
+z_index = -7
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky Parallax2D3" unique_id=268003762]
+texture_filter = 1
+position = Vector2(-382, -197)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_5newe")
+centered = false
+
 [node name="Background2" type="CanvasLayer" parent="." unique_id=2020537836]
 layer = -1
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="Background2" unique_id=2011810805]
 anchors_preset = 15
@@ -581,24 +654,6 @@ bus = &"SFX"
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=1832949913]
 stream = ExtResource("12_kvuet")
 bus = &"SFX"
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=481715575]
-visible = false
-z_index = -1
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=418805137]
-texture_filter = 1
-position = Vector2(-541, -693)
-texture = ExtResource("14_trtic")
-centered = false
-
-[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=163861680]
-z_index = -2
-texture_filter = 1
-position = Vector2(1762, 602)
-scale = Vector2(-1, -1)
-texture = ExtResource("14_trtic")
-centered = false
 
 [node name="pause menu" parent="." unique_id=1325619813 instance=ExtResource("13_kvuet")]
 

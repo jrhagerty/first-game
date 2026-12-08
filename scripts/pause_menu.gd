@@ -9,9 +9,18 @@ func _ready() -> void:
 	pause_panel.hide()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not event.is_echo():
-		toggle_pause()
-		get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel"):
+		if $SettingsPanel.visible:
+			$SettingsPanel.hide()
+			$panel.show()
+			return
+		
+		if get_tree().paused:
+			$panel.hide()
+			get_tree().paused = false
+		else:
+			$panel.show()
+			get_tree().paused = true
 
 func toggle_pause() -> void:
 	var paused = not get_tree().paused
@@ -38,3 +47,19 @@ func _on_restart_button_mouse_entered() -> void:
 
 func _on_main_menu_button_mouse_entered() -> void:
 	hover.play()
+
+func _on_settings_pressed() -> void:
+	$panel.hide()
+	$SettingsPanel.show()
+	
+func _on_back_button_pressed() -> void:
+	$SettingsPanel.hide()
+	$panel.show()
+	
+func _on_music_slider_value_changed(value: float) -> void:
+	var bus = AudioServer.get_bus_index("Music")
+	AudioServer.set_bus_volume_linear(bus, value / 100.0)
+
+func _on_sfx_slider_value_changed(value: float) -> void:
+	var bus = AudioServer.get_bus_index("SFX")
+	AudioServer.set_bus_volume_linear(bus, value / 100.0)
