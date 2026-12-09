@@ -11,6 +11,7 @@ func _ready() -> void:
 	sword.connect("level_completed", _on_level_completed)
 
 func _on_level_completed() -> void:
+	$winnoise.play()
 	GameManager.unlock_level(2)
 	coin_count_label.text = "You Won and Collected: " + str(GameManager.score) + " coins!"
 	win_panel.show()

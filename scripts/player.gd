@@ -27,7 +27,7 @@ var jump_buffer_timer = 0.0
 @onready var dash_sound: AudioStreamPlayer2D = $DashSound
 @onready var landing_sound: AudioStreamPlayer2D = $LandingSound
 @onready var footstep_sound: AudioStreamPlayer2D = $FootstepSound
-@onready var revive_sound: AudioStreamPlayer2D = $ReviveSound
+@onready var revive_sound: AudioStreamPlayer = $ReviveSound
 @onready var camera: Camera2D = $Camera2D
 
 func _physics_process(delta: float) -> void:

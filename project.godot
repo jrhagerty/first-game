@@ -25,6 +25,7 @@ Music="*uid://d2p5iwthtitxx"
 FX="*uid://c1f2iiaucnvnh"
 GameManager="*uid://20rp4jtjat5r"
 SceneTransition="*uid://dogx041ya7fji"
+AudioPref="*uid://c71emdo6gbsjd"
 
 [display]
 

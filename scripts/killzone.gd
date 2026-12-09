@@ -1,7 +1,7 @@
 extends Area2D
 class_name KillZone
 
-@onready var death_sound: AudioStreamPlayer2D = $DeathSound
+@onready var death_sound: AudioStreamPlayer = $DeathSound
 
 static var player_died: bool = false
 var is_dying = false
